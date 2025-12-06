@@ -766,6 +766,10 @@ impl<'a> Parser<'a> {
         } else if self.eat_keyword(exp!(Underscore)) {
             // Parse `_`
             PatKind::Wild
+        } else if self.eat_keyword_noexpect(kw::Default) {
+            // Parse `default`
+            let span = self.prev_token.span;
+            PatKind::Ident(BindingMode::NONE, Ident::new(kw::Default, span), None)
         } else if self.eat_keyword(exp!(Mut)) {
             self.parse_pat_ident_mut()?
         } else if self.eat_keyword(exp!(Ref)) {
